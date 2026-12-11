@@ -8,7 +8,7 @@
 /api/                    @H-Ali-92
 
 # Rôle 2 — Worker
-/worker/                 @LOGIN_WORKER
+/worker/                 @GabriL-C
 
 # Rôle 3 — Plateforme
 /infra/                  @LOGIN_INFRA
@@ -20,6 +20,6 @@
 /observability/          @ShahineBa
 
 # Fichiers communs : toute l'équipe
-/docs/                   @H-Ali-92 @LOGIN_WORKER @LOGIN_INFRA @ShahineBa
-/tests/                  @H-Ali-92 @LOGIN_WORKER @LOGIN_INFRA @ShahineBa
-/RENDU.md                @H-Ali-92 @LOGIN_WORKER @LOGIN_INFRA @ShahineBa
+/docs/                   @H-Ali-92 @GabriL-C @LOGIN_INFRA @ShahineBa
+/tests/                  @H-Ali-92 @GabriL-C @LOGIN_INFRA @ShahineBa
+/RENDU.md                @H-Ali-92 @GabriL-C @LOGIN_INFRA @ShahineBa

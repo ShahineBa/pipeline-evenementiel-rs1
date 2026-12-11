@@ -8,7 +8,7 @@
 |---|---|---|
 | @H-Ali-92 | API | Ali Hussain |
 | @LOGIN_WORKER | Worker | <nom prénom> |
-| @LOGIN_INFRA | Plateforme | <nom prénom> |
+| @axmine-bd | Plateforme | Amine Bouabdallah |
 | @ShahineBa | CI & Ops | Shahine Baroudi |
 
 <!--

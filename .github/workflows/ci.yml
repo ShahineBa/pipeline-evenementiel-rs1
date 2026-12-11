@@ -79,6 +79,74 @@ jobs:
       - run: pip install -r ${{ matrix.component }}/requirements-dev.txt
       - run: pytest -q ${{ matrix.component }}/tests
 
+  # Construit chaque image (cache GHA) et l'exporte en tarball pour le scan
+  build:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [api, worker]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: docker/setup-buildx-action@v4.4.1
+      - name: Build ${{ matrix.component }}
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: ./${{ matrix.component }}
+          build-args: APP_VERSION=${{ github.sha }}
+          tags: pipeline-${{ matrix.component }}:ci
+          cache-from: type=gha,scope=${{ matrix.component }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.component }}
+          outputs: type=docker,dest=${{ runner.temp }}/${{ matrix.component }}.tar
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: image-${{ matrix.component }}
+          path: ${{ runner.temp }}/${{ matrix.component }}.tar
+          retention-days: 1
+
+  # Scan Trivy : rapport SARIF dans l'onglet Security, puis blocage sur CRITICAL
+  scan:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [api, worker]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: image-${{ matrix.component }}
+          path: ${{ runner.temp }}
+      - name: Trivy rapport SARIF (non bloquant)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          input: ${{ runner.temp }}/${{ matrix.component }}.tar
+          format: sarif
+          output: trivy-${{ matrix.component }}.sarif
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: 0
+      - name: Publier le rapport dans l'onglet Security
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4.39.6
+        with:
+          sarif_file: trivy-${{ matrix.component }}.sarif
+          category: trivy-${{ matrix.component }}
+      - name: Trivy bloquant (CRITICAL)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          input: ${{ runner.temp }}/${{ matrix.component }}.tar
+          format: table
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: 1
+
   # TODO(ops): ajouter les jobs suivants (voir README, séquence 2) :
   #   build : matrix [api, worker], docker/build-push-action avec cache GHA,
   #           export de l'image en tarball (outputs: type=docker,dest=...) + upload-artifact ;
@@ -95,7 +163,7 @@ jobs:
   # Job unique à rendre obligatoire dans la protection de main (séquence 2).
   ci-ok:
     if: always()
-    needs: [changes, lint, unit-tests]
+    needs: [changes, lint, unit-tests, build, scan]
     runs-on: ubuntu-24.04
     steps:
       - name: Tous les jobs requis sont verts

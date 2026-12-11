@@ -11,15 +11,15 @@
 /worker/                 @LOGIN_WORKER
 
 # Rôle 3 — Plateforme
-/infra/                  @LOGIN_INFRA
-/compose.yml             @LOGIN_INFRA
-/stack.yml               @LOGIN_INFRA
+/infra/                  @axmine-bd
+/compose.yml             @axmine-bd
+/stack.yml               @axmine-bd
 
 # Rôle 4 — CI & Ops
 /.github/workflows/      @ShahineBa
 /observability/          @ShahineBa
 
 # Fichiers communs : toute l'équipe
-/docs/                   @H-Ali-92 @LOGIN_WORKER @LOGIN_INFRA @ShahineBa
-/tests/                  @H-Ali-92 @LOGIN_WORKER @LOGIN_INFRA @ShahineBa
-/RENDU.md                @H-Ali-92 @LOGIN_WORKER @LOGIN_INFRA @ShahineBa
+/docs/                   @H-Ali-92 @LOGIN_WORKER @axmine-bd @ShahineBa
+/tests/                  @H-Ali-92 @LOGIN_WORKER @axmine-bd @ShahineBa
+/RENDU.md                @H-Ali-92 @LOGIN_WORKER @axmine-bd @ShahineBa

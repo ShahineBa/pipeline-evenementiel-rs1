@@ -7,7 +7,7 @@
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
 | @H-Ali-92 | API | Ali Hussain |
-| @LOGIN_WORKER | Worker | <nom prénom> |
+| @GabriL-C | Worker | Gabriel |
 | @LOGIN_INFRA | Plateforme | <nom prénom> |
 | @ShahineBa | CI & Ops | Shahine Baroudi |
 
